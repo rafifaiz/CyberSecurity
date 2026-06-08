@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'https://cybersecurity-backend.vercel.app/',
+    baseURL: 'http://localhost:3000/api'
 });
 
 export default api;

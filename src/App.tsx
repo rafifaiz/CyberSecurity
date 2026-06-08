@@ -29,6 +29,10 @@ import PembicaraIndex from "./pages/dashboard/pembicara/pembicaraindex";
 import PembicaraCreate from "./pages/dashboard/pembicara/pembicaracreate";
 import PembicaraEdit from "./pages/dashboard/pembicara/PembicaraEdit"; 
 import Biodata from "./pages/dashboard/Biodata";
+import UserCreate from "./pages/dashboard/User/usercreate";
+import UserIndex from "./pages/dashboard/User/userindex";
+
+
 
 function App() {
   return (
@@ -59,11 +63,18 @@ function App() {
           <Route path="event/create" element={<EventCreate />} />
           <Route path="event/:id/edit" element={<EventEdit />} /> {/* <-- 2. RUTE EDIT EVENT */}
           
+          {/* Menu User */}
+          <Route path="users" element={<UserIndex />} />
+          <Route path="users/create" element={<UserCreate />} />
+          <Route path="users/:id/edit" element={<UserCreate />} />
+
+
           {/* Menu Pembicara */}
           <Route path="pembicara" element={<PembicaraIndex />} />
           <Route path="pembicara/create" element={<PembicaraCreate />} />
           <Route path="pembicara/:id/edit" element={<PembicaraEdit />} /> 
         </Route>
+
 
         {/* Halaman Auth (Tanpa Header Biasa) */}
         <Route element={<AuthLayout />}>

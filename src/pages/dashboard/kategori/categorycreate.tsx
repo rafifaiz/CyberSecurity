@@ -144,7 +144,7 @@ export default function CategoryCreate() {
     setIsLoading(true);
     try {
       // backend hanya butuh `nama`
-      await api.post('/categories', { nama: data.name });
+await api.post('/api/categories', { nama: data.name });
       alert(" Kategori berhasil di-deploy ke sistem.");
       navigate("/dashboard/kategori"); // Redirect setelah sukses
     } catch (error) {

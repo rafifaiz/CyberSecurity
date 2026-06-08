@@ -7,7 +7,10 @@ const menuItems = [
   { path: "/dashboard/event", icon: Calendar, label: "Event" },
   { path: "/dashboard/pembicara", icon: Users, label: "Pembicara" },
   { path: "/dashboard/biodata", icon: Users, label: "Biodata" },
+  { path: "/dashboard/users/create", icon: Users, label: "Users" },
 ];
+
+
 
 export const AdminLayout = () => {
   const location = useLocation();
@@ -47,9 +50,10 @@ export const AdminLayout = () => {
       </div>
 
       {/* Main content */}
-      <div className="ml-64 p-8">
+      <div className="ml-64 p-8 bg-black min-h-screen">
         <Outlet />
       </div>
+
     </div>
   );
 };

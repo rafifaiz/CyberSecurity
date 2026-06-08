@@ -38,8 +38,8 @@ export default function EventCreate() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<EventCreateFormData>({
-    resolver: zodResolver(eventCreateSchema) as any,
+} = useForm<EventCreateFormData>({
+resolver: zodResolver(eventCreateSchema) as unknown as any,
     defaultValues: {
       nama: "",
       lokasi: "",
@@ -54,8 +54,8 @@ export default function EventCreate() {
     const run = async () => {
       try {
         const [catRes, spRes] = await Promise.all([
-          api.get("/categories"),
-          api.get("/pembicara"),
+api.get("/categories"),
+          api.get("/pembicaras")
         ]);
         setCategories(catRes.data);
         setSpeakers(spRes.data);
@@ -71,7 +71,7 @@ export default function EventCreate() {
     setIsSubmitting(true);
     try {
       // backend expects: { nama, tanggal, lokasi, description?, categoryId, pembicaraId }
-      await api.post("/events", {
+await api.post("/events", {
         nama: data.nama,
         tanggal: data.date_event,
         lokasi: data.lokasi,
